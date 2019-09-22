@@ -1,1 +1,0 @@
-EasyCli provides decorators that can be used in typescript based npm projects.

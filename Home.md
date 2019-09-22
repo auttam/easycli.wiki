@@ -1,1 +1,1 @@
-Welcome to the EasyCli wiki!
+![](https://github.com/auttam/easycli/blob/development/img/easycli-gif)

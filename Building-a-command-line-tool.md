@@ -60,6 +60,9 @@ EasyCli supports 2 types of programs -
 
 Based on how a CLI program is configured to operate, there can be a single `main()` method performing a single main operation of the program or one or more command methods denoting different operations the program supports.
 
+#### The `main()` method
+This the default method that is called when the program is running in a single operation mode. By default it is `main()` but can be changed using [Program Settings](https://github.com/auttam/easycli/wiki/Program-Setting).
+
 Following is an example of using main method:
 
 ```javascript
@@ -124,37 +127,56 @@ This is a test command
 
 **Note**: When running in command-mode, the first _non-option_ argument supplied from the command-line is treated as the command name of the CLI program. 
 
-<!--
-
 ### Command-line Arguments
+Command-line arguments supplied to the CLI are parsed as parameters and options and passed to the program methods.
 
-Parameters
-EasyCli maps and passes the _non-option arguments_ (supplied from the command line) to the main method as per the _parameters_ declared in the method signature.
+In the following 2 examples, `arg1` & `arg2` will be parsed as the parameters whereas `--arg3` will be parsed as an option-
 
-Options
-to do
--->
-
-<!--
-
-### Class methods
---
-accepts command line arguments as parameters and options. accepts command line arguments as parameters and options.
---
-The **main method**, is the method that is called directly when cli is invoked from the command line. EasyCli maps and passes the _non-option arguments_ (supplied from the command line) to the main method as per the _parameters_ declared in the method signature.
-
-For example the _arg1_ and _arg2_ arguments shown in following example -
 ```
-node ./hello-world arg1 arg2 arg3
+# example 1
+node ./hello-world arg1 arg2 --arg3
+
+# example 2
+hello-world arg1 arg2 --arg3
 ```
-will be passed to the main method as `param1` and `param2`-
+**Note**: When commands are enabled the first argument supplied to the CLI is treated as the command name. 
+In the _example 3_, `arg0` will be interpreted as the command name argument-
+```
+# example 3
+node ./hello-world arg0 arg1 arg2 --arg3
+```
+
+#### Method Parameters
+EasyCli maps the _parameter_ arguments (non-command, non-option arguments) directly to the program methods. There are two ways how it gets the mapping information - 1. from the method signature itself and 2. from the program and command configurations. 
+
+Following is a simple no-configuration example showing how command-line arguments are passed as the method parameters-
+
 ```javascript
-main(param1, param2) { }
-```
-As there are no matching parameter for 3rd argument arg3, it will be treated as unknown parameter.
+#!/usr/bin/env node
+const Program = require('@auttam/easycli').Program
 
+// a class representing the cli program
+class SampleProgram extends Program {
+    // main method
+    main(param1, param2){
+        console.log('param1:', param1)
+        console.log('param2:', param2)
+    }
+}
+
+// runs the program
+Program.run(new SampleProgram())
+```
+Assuming the above code is saved as `index.js` invoke the script as follwoing-
+```
+node ./index value1 value2
+
+#expected output
+param1: value1
+param2: value2
+```
 #### Special parameters `$params` and `$options`
-The main method (or the command methods) may accept 2 special parameters called `$params` and `$options` parameters that contain both known and unknown arguments supplied from the cli. 
+A program method (i.e. the main or the command methods) may also have two special parameters called `$params` and `$options`that contain both known and unknown arguments supplied from the CLI. 
 
 **Known** arguments are the ones that are identified using internal (auto-generated) or external configuration. Whereas **unknown** are the unidentified arguments.
 
@@ -165,86 +187,24 @@ main(param1, param2, $params, $options) {
     console.log($params.$unknown) // array of unknown params
  }
 ```
-Both `$params`, `$options` contains identified arguments as their own properties. All unidentified arguments are stored as `$unknown` property.
-
-
-```javascript
-#!/usr/bin/env node
-const Program = require('@auttam/easycli').Program
-
-// declares program
-class MyCli extends Program {
-
-    // entry point 
-    main() { }
-}
-
-// runs program
-Program.run(new MyCli())
-```
-The `main()` method will be called automatically when above program is invoked.
-
-EasyCli also supports program commands (not enabled by default) where the first _non-option_ argument is treated as the command of the cli program. 
-
-When commands are enabled, easy-cli will treat _read_ as the `read` command in the following example -
+Both `$params`, `$options` contains identified arguments as their own properties. All unidentified arguments are stored as `$unknown` property. Apart from `$unknown` these objects also provide `$has` and `$get` (options only) methods-
 
 ```
-my-cli read ./my_spec.js
-```
+main(param1, param2, $params, $options) {
+    console.log($params.param1)   // same as param1
+    console.log($params.param2)   // same as param2
+    console.log($params.$unknown) // array of unknown params
+    
+    // checks if param1 and param2 are supplied
+    console.log($params.$has['param1', 'param2']) 
 
- 
-##### Running the program
+    // checks if option1 and option2 are supplied
+    // note: it checks both known and unknown list
+    console.log($options.$has['option1', 'option2'])
 
-The program can be tested locally by running the following command -
-
-```
-node ./bin/hello-world [arguments]
-```
-
-where _arguments_ is the list of arguments the program accepts.
-
-To test globally, update the `bin` field of package.json as shown below and install the package globally. See [npm docs](https://docs.npmjs.com/cli/install) for more information.
-
-`package.json`
-```
-{
-    "bin":{
-        "hello-world" : "bin/hello-world"
-    }
+    // returns the value of option1 only if it is supplied 
+    console.log($options.$get('option1'))
 }
 ```
-
-Try following commands (assuming package is installed globally) -
-
-`hello-world`
-
-output:
-```
-Hello World!
-```
-
-`hello-world "good morning!"`
-
-output:
-```
-good morning!
-```
-
-`hello-world --help`
-
-output:
-```
-Hello World v1.0.0
-
-Usage: hello-world <message>
-
-Parameters:
-
-   message
-
-Other usage:
-
-   hello-world --help, -h      To view help
-   hello-world --version, -v   To view help
-```
--->
+### `onInvalidCommand`, `onExit`, `onProgramOption` methods
+Apart from program methods (i.e. the main or the command methods), a program class may also contain 3 program event callback methods. 

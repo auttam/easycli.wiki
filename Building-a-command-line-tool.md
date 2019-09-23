@@ -4,36 +4,130 @@ Building a command-line tool for an npm package requires the following -
 2. A script that serves as a program for the command-line tool. These types of scripts contain _hashbang for Node.js scripts_ and are generally kept in the `bin` folder of an npm package.
 3. An entry in the `bin` key of a `package.json` that maps a command name to the program script. This entry specifies by what command the program will be invoked from the command line.
 
-## Building a command line tool with EasyCli
+## Building a command-line tool with EasyCli
+As mentioned above, building a CLI tool requires a script containing the code that represents the program of the CLI. In EasyCli, this program is represented by a JavaScirpt Class which inherits from base `Program` class and contains methods that represent the commands that the CLI can accept.
 
-### CLI program
-As shown in the above examples, a CLI "program" is represented by a class that contains one or more methods that are invoked automatically from the command-line interface. 
-
-This class inherits the core functionality from the base `Program` class and looks like following - 
-
+### Creating an executable script with a program
+To create an executable script, create a file `index.js` with following contents - 
 ```javascript
-// class representing sample program
-class SampleProgram extends Program { }
+#!/usr/bin/env node
+const Program = require('@auttam/easycli').Program
+
+// a class representing the cli program
+class SampleProgram extends Program {}
+
+// runs the program
+Program.run(new SampleProgram())
 ```
+The above examples show an executable script that has 3 types of code
+1. _hashbang for Node.js scripts_,
+2. a class for the sample program and,
+3. a statement that creates an instance of the program class and runs it
 
-#### The "main" method and the command methods
-These are the `class` methods that are invoked automatically based on how the CLI program is configured.  
+#### default program options `--help` and `--version`
+A program created with EasyCli accepts 2 options by default - `-h` or `--help` and `-v` or `--version`. (see [Program Settings](https://github.com/auttam/easycli/wiki/Program-Setting) page to know how to disable default options)
 
-The **main method**, is used when commands are disabled. By default, it is the `main()` method but can be changed to any name using _Program Settings_.
+**Getting CLI help** -
+```
+node ./index.js -h
+```
+```
+Sample Program v1.0.0
 
-When "commands" are enabled, easy-cli by default, treats all methods ending with "Command" suffix as the command methods and invoke them as per the requested command.
+Usage: sample-program
+
+Other usage:
+
+   sample-program --help, -h      To view help
+   sample-program --version, -v   To view help
+```
+**Getting CLI version info** -
+```
+node ./index.js -v
+```
+```
+Sample Program v1.0.0
+```
+See [CLI Configuration](https://github.com/auttam/easycli/wiki/CLI-Configuration) page to know how to change auto-generated name and version.
+
+### Program methods
+The Program methods are the `class` methods that are automatically called when the CLI  is invoked from the command-line.
+
+EasyCli supports 2 types of programs -
+
+1. a program that performs a single main operation and,
+2. a program that performs multiple operations each identified and invoked by a command of the program
+
+Based on how a CLI program is configured to operate, there can be a single `main()` method performing a single main operation of the program or one or more command methods denoting different operations the program supports.
+
+Following is an example of using main method:
 
 ```javascript
-// class representing sample program
-class SampleProgram extends Program { 
-    mySampleCommand(){}
+#!/usr/bin/env node
+const Program = require('@auttam/easycli').Program
+
+// a class representing the cli program
+class SampleProgram extends Program {
+    // main method
+    main(){
+        console.log('hello-world')
+    }
 }
+
+// runs the program
+Program.run(new SampleProgram())
 ```
-Command name in the above example is `my-sample
+Running the program now will print 'hello-world' to the 
+```
+node ./index
+
+#expected output
+hello-world
+```
+
+#### Command methods
+A program can be configured to perform different operations based on the invoked commands from the command-line interface.
+
+The following example shows how to quickly configure the program to accept different commands. 
+1. Create or update `index.js` file with the following content -
+
+```javascript
+#!/usr/bin/env node
+const Program = require('@auttam/easycli').Program
+
+// setting to enable program commands
+Program.settings({
+    enableCommands: true
+})
+
+// represents the CLI program
+class DemoCommands extends Program {
+    // method called when 'test' command is requested
+    testCommand() {
+        console.log('This is a test command');
+    }
+
+}
+
+// Running the program
+Program.run(new DemoCommands())
+
+```
+2. Test the command by running the above script as following -
+```
+node ./index test
+
+#expected output
+This is a test command
+```
+
+**Note**: When running in command-mode, the first _non-option_ argument supplied from the command-line is treated as the command name of the CLI program. 
+
+
 
 <!--
-Commands
-to do
+
+### Command-line Arguments
 
 Parameters
 EasyCli maps and passes the _non-option arguments_ (supplied from the command line) to the main method as per the _parameters_ declared in the method signature.

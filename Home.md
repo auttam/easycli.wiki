@@ -1,3 +1,23 @@
 #
 
 ![](https://github.com/auttam/easycli/blob/development/img/easycli-gif)
+
+1. [Building a command-line tool](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool)
+   - [Building a command-line tool with EasyCli](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#building-a-command-line-tool-with-easycli)
+   - [Creating an executable script with a program](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#creating-an-executable-script-with-a-program)
+   - [default program options --help and --version](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#default-program-options---help-and---version)
+   - [Program Methods](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#program-methods)
+   - [Asynchronous methods](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#asynchronous-methods)
+   - [Command-line Arguments](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#command-line-arguments)
+   - [Special parameters $params and $options](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#special-parameters-params-and-options)
+   - [onInvalidCommand, onExit, onProgramOption methods](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#oninvalidcommand-onexit-onprogramoption-methods)
+2. [CLI Configuration](https://github.com/auttam/easycli/wiki/CLI-Configuration)
+  - [Program Configuration](https://github.com/auttam/easycli/wiki/CLI-Configuration#program-configuration)
+  - [Command Configuration](https://github.com/auttam/easycli/wiki/CLI-Configuration#command-configuration)
+  - [Param Configuration](https://github.com/auttam/easycli/wiki/CLI-Configuration#param-configuration)
+  - [Option Configuration](https://github.com/auttam/easycli/wiki/CLI-Configuration#option-configuration)
+3. [Program Settings](https://github.com/auttam/easycli/wiki/Program-Setting)
+  - [Default Settings](https://github.com/auttam/easycli/wiki/Program-Setting#available-settings-with-default-values)
+4. [ Decorators](https://github.com/auttam/easycli/wiki/EasyCli-Decorators)
+  - [CLI decorator](https://github.com/auttam/easycli/wiki/EasyCli-Decorators#cli-decorator)
+  - [Command decorator](https://github.com/auttam/easycli/wiki/EasyCli-Decorators#command-decorator)

@@ -69,7 +69,7 @@ Following is an example of using main method:
 #!/usr/bin/env node
 const Program = require('@auttam/easycli').Program
 
-// a class representing the cli program
+// a class representing the CLI program
 class SampleProgram extends Program {
     // main method
     main(){
@@ -127,22 +127,66 @@ This is a test command
 
 **Note**: When running in command-mode, the first _non-option_ argument supplied from the command-line is treated as the command name of the CLI program. 
 
+#### Asynchronous methods
+The program methods and the program event callbacks are executed asynchronously. 
+
+```javascript
+#!/usr/bin/env node
+const Program = require('@auttam/easycli').Program
+
+Program.settings({
+    enableCommands: true
+})
+
+// a class representing the CLI program
+class SampleProgram extends Program {
+
+    // async process
+    testProcess(value) {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                resolve(value)
+            }, 1000)
+        })
+    }
+
+    // command using async/await
+    async test1Command() {
+        var value = await this.testProcess(1)
+        console.log(value)
+    }
+
+    // command returning a promise
+    test2Command() {
+        return this.testProcess(2).then(value => console.log(value))
+    }
+
+    // method called on program exit
+    onExit(err) {
+        console.log('Existing', err)
+    }
+}
+
+// runs the program
+Program.run(new SampleProgram())
+```
+
 ### Command-line Arguments
 Command-line arguments supplied to the CLI are parsed as parameters and options and passed to the program methods.
 
 In the following 2 examples, `arg1` & `arg2` will be parsed as the parameters whereas `--arg3` will be parsed as an option-
 
 ```
-# example 1
+# Example 1
 node ./hello-world arg1 arg2 --arg3
 
-# example 2
+# Example 2
 hello-world arg1 arg2 --arg3
 ```
 **Note**: When commands are enabled the first argument supplied to the CLI is treated as the command name. 
 In the _example 3_, `arg0` will be interpreted as the command name argument-
 ```
-# example 3
+# Example 3
 node ./hello-world arg0 arg1 arg2 --arg3
 ```
 
@@ -155,7 +199,7 @@ Following is a simple no-configuration example showing how command-line argument
 #!/usr/bin/env node
 const Program = require('@auttam/easycli').Program
 
-// a class representing the cli program
+// a class representing the CLI program
 class SampleProgram extends Program {
     // main method
     main(param1, param2){
@@ -208,3 +252,15 @@ main(param1, param2, $params, $options) {
 ```
 ### `onInvalidCommand`, `onExit`, `onProgramOption` methods
 Apart from program methods (i.e. the main or the command methods), a program class may also contain 3 program event callback methods. 
+
+### `Program` class members
+Property Name|Description
+-------------|-------------
+config|program configuration object
+
+Method Name | Description
+------------|------------
+showHelp(commandName?:string)|prints program or command help
+showVersion()|print program version info
+static run(target)|runs the instance of a program
+static settings(settingObj)|program settings

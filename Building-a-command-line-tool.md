@@ -86,10 +86,11 @@ hello-world
 ```
 
 #### Command methods
-A program can be configured to perform different operations based on the invoked commands from the command-line interface.
+A program can be enabled to perform different operations based on the invoked commands from the command-line interface.
+Commands, the program accepts, can be configured using the _command configuration object_, a _command decorator_ or by defining a method that has a name ending with 'Command' suffix.
 
-The following example shows how to quickly configure the program to accept different commands. 
-1. Create or update `index.js` file with the following content -
+The following example shows how to configure a command by using a command method name convention.
+Create or update `index.js` file with the following content -
 
 ```javascript
 #!/usr/bin/env node
@@ -113,7 +114,7 @@ class DemoCommands extends Program {
 Program.run(new DemoCommands())
 
 ```
-2. Test the command by running the above script as following -
+Test the command by running the above script as following -
 ```
 node ./index test
 
@@ -122,8 +123,6 @@ This is a test command
 ```
 
 **Note**: When running in command-mode, the first _non-option_ argument supplied from the command-line is treated as the command name of the CLI program. 
-
-
 
 <!--
 

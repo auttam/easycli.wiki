@@ -89,6 +89,7 @@ The following are the details of configurations for Program, Command, Params, an
     "value": "string"
 }
 ```
+**Note**:EasyCli uses `camelCase` property naming convention for param property names and `hyphenated` naming convention for param names. This means if a configuration has `test-param` name and the property name is not specified, the property name for accessing this parameter from code will be `testParam` (`$params.testParam`). Same way, if program method as parameter `testParam2`, the generated name will `test-param2`.
 
 ### Option Configuration
 

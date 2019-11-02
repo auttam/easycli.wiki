@@ -1,6 +1,3 @@
-
-![](https://github.com/auttam/easycli/blob/development/img/easycli-gif)
-
 1. [Building a command-line tool](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool)
    - [Building a command-line tool with EasyCli](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#building-a-command-line-tool-with-easycli)
    - [Creating an executable script](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#creating-an-executable-script-with-a-program)

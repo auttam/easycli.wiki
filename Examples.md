@@ -1,1 +1,1 @@
-1. [Hello World Example](https://repl.it/@auttam/EasyCli-HelloWorld) 
+1. [Simple Program that accepts parameters and options](https://repl.it/@auttam/EasyCli-HelloWorld) 

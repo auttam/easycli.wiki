@@ -13,7 +13,7 @@ Program configuration file: `bin/config.json`
     "params": [
         {
             "name": "text",
-            "help": "text to generate asci art",
+            "help": "text to generate ascii art",
             "required": true
         }
     ],
@@ -23,7 +23,7 @@ Program configuration file: `bin/config.json`
             "aliases": [
                 "f"
             ],
-            "help": "font to use for drawing asci art"
+            "help": "font to use for drawing ascii art"
         },
         {
             "name": "horizontal-layout",

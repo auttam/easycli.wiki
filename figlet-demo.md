@@ -19,7 +19,7 @@ Program configuration file: `bin/config.json`
     ],
     "options": [
         {
-            "name": "help",
+            "name": "font",
             "aliases": [
                 "f"
             ],

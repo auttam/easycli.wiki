@@ -1,3 +1,5 @@
+![npm version](https://badgen.net/npm/v/@auttam/easycli) ![ts](https://badgen.net/badge/Built%20With/TypeScript/blue) ![MIT](https://badgen.net/badge/license/MIT/green)
+
 1. [Quick Start Guide](https://github.com/auttam/easycli/wiki/Quick-Start-Guide)
 2. [Building a command-line tool](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool)
    - [Building a command-line tool with EasyCli](https://github.com/auttam/easycli/wiki/Building-a-command-line-tool#building-a-command-line-tool-with-easycli)

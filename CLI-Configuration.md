@@ -30,9 +30,10 @@ Program.run(
 
 ```
 
-> **Note**: Almost any configuration can be changed except a few like `methodName` of the auto-generated commands and `propName` of the auto-generated parameters. 
+**Note**: 
+Almost any configuration can be changed except a few like `methodName` of the auto-generated commands and `propName` of the auto-generated parameters. 
 
-Following are the details of configurations that can be used for (CLI) Program, Command, Params, and Options. 
+
 
 ### Program Configuration
 
